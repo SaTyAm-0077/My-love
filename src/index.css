@@ -1,0 +1,446 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-evergreen-950: #08120f;
+  --color-evergreen-900: #0b1714;
+  --color-evergreen-850: #0f201b;
+  --color-evergreen-800: #142b24;
+  --color-evergreen-700: #1c3d33;
+
+  --color-champagne-100: #faf5eb;
+  --color-champagne-200: #f2e6cf;
+  --color-champagne-300: #e6c98b;
+  --color-champagne-400: #d4af6a;
+  --color-champagne-500: #b88e47;
+
+  --color-burgundy-700: #6b2531;
+  --color-burgundy-600: #873241;
+  --color-burgundy-500: #a44555;
+
+  --color-blush-200: #f5d8dc;
+  --color-blush-300: #e8b4bc;
+  --color-blush-400: #d4909b;
+
+  --color-amber-300: #f4c881;
+  --color-amber-400: #e3a857;
+  --color-midnight-950: #070d18;
+  --color-midnight-900: #0b1220;
+  --color-midnight-800: #121c30;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0b1714;
+    color: #faf5eb;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+/* Twinkling fairy light animation */
+@keyframes fairyTwinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes softGlow {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes ornamentPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3) rotate(-14deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.15) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes starBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(1.1);
+  }
+}
+
+@keyframes heartRise {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.6) rotate(var(--rot, 0deg));
+  }
+  18% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-135px) translateX(var(--drift, 0px)) scale(1.15) rotate(var(--rot-end, 12deg));
+  }
+}
+
+@keyframes lidPop {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  45% {
+    transform: translateY(-34px) rotate(-11deg);
+  }
+  100% {
+    transform: translateY(-28px) rotate(-8deg);
+  }
+}
+
+@keyframes globeShake {
+  0%, 100% { transform: rotate(0deg) translateX(0); }
+  15% { transform: rotate(-4deg) translateX(-6px); }
+  30% { transform: rotate(4deg) translateX(6px); }
+  45% { transform: rotate(-3deg) translateX(-4px); }
+  60% { transform: rotate(3deg) translateX(4px); }
+  75% { transform: rotate(-1.5deg) translateX(-2px); }
+  90% { transform: rotate(1.5deg) translateX(2px); }
+}
+
+@keyframes snowmanCheer {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-12px) rotate(-2deg); }
+  50% { transform: translateY(0) rotate(2deg); }
+  75% { transform: translateY(-8px) rotate(-1.5deg); }
+}
+
+@keyframes waveArm {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-28deg); }
+}
+
+@keyframes revealFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+@keyframes noteHintPulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+/* Opening room warm light flicker */
+@keyframes lightFlicker {
+  0%, 100% { opacity: 0.52; transform: scale(1); }
+  22% { opacity: 0.72; transform: scale(1.04); }
+  48% { opacity: 0.44; transform: scale(0.97); }
+  74% { opacity: 0.68; transform: scale(1.03); }
+}
+
+/* Gentle hanging ornament sway */
+@keyframes ornamentSwing {
+  0%, 100% { transform: translate(-50%, -12%) rotate(-3.5deg); }
+  50% { transform: translate(-50%, -12%) rotate(3.5deg); }
+}
+
+/* Alternate gift opening lid animations */
+@keyframes lidFlip {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translate(12px, -38px) rotate(22deg); }
+  100% { transform: translate(16px, -30px) rotate(18deg); }
+}
+
+@keyframes lidSpring {
+  0% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-42px) scale(1.06) rotate(-5deg); }
+  70% { transform: translateY(-24px) scale(0.98) rotate(3deg); }
+  100% { transform: translateY(-28px) scale(1) rotate(0deg); }
+}
+
+@keyframes lidTiltRight {
+  0% { transform: translateY(0) rotate(0deg); }
+  55% { transform: translate(6px, -36px) rotate(14deg); }
+  100% { transform: translate(4px, -29px) rotate(10deg); }
+}
+
+/* Snowman accessory pop & nose boop */
+@keyframes accessoryPop {
+  0% { transform: scale(0.72); opacity: 0.5; }
+  65% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes noseBoop {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.32) rotate(-8deg); }
+  70% { transform: scale(0.92) rotate(5deg); }
+}
+
+/* Gentle rising chimney smoke */
+@keyframes smokeRise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  25% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(14px, -36px) scale(1.65);
+  }
+}
+
+/* Floating golden particles for the finale */
+@keyframes goldenDrift {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) translateX(0) scale(0.7);
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-160px) translateX(var(--drift, 18px)) scale(1.1);
+  }
+}
+
+/* Gentle heartbeat for tiny gift illustrations */
+@keyframes miniHeartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.16); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.12); }
+  70% { transform: scale(1); }
+}
+
+/* Sequential line entrance */
+@keyframes seqReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-twinkle {
+  animation: fairyTwinkle var(--dur, 2.8s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 4.2s ease-in-out infinite;
+}
+
+.animate-soft-glow {
+  animation: softGlow 3.2s ease-in-out infinite;
+}
+
+.animate-light-flicker {
+  animation: lightFlicker var(--dur, 3.8s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.animate-ornament-pop {
+  animation: ornamentPop 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-ornament-swing {
+  transform-origin: 50% 8%;
+  animation: ornamentSwing var(--swing-dur, 3.8s) ease-in-out var(--swing-delay, 0s) infinite;
+}
+
+.animate-star-burst {
+  animation: starBurst 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-heart-rise {
+  animation: heartRise var(--dur, 2.4s) ease-out var(--delay, 0s) forwards;
+}
+
+.animate-lid-pop {
+  animation: lidPop 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-lid-flip {
+  animation: lidFlip 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-lid-spring {
+  animation: lidSpring 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-lid-tilt {
+  animation: lidTiltRight 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-globe-shake {
+  animation: globeShake 0.75s ease-in-out;
+}
+
+.animate-snowman-cheer {
+  animation: snowmanCheer 1.1s ease-in-out infinite;
+}
+
+.animate-wave-arm {
+  transform-origin: left center;
+  animation: waveArm 0.75s ease-in-out infinite;
+}
+
+.animate-accessory-pop {
+  animation: accessoryPop 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-nose-boop {
+  animation: noseBoop 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-smoke-rise {
+  animation: smokeRise var(--dur, 4.2s) ease-out var(--delay, 0s) infinite;
+}
+
+.animate-golden-drift {
+  animation: goldenDrift var(--dur, 5.2s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.animate-mini-heartbeat {
+  animation: miniHeartbeat 1.9s ease-in-out infinite;
+}
+
+.animate-reveal-up {
+  animation: revealFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-seq-reveal {
+  opacity: 0;
+  animation: seqReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s) forwards;
+}
+
+.animate-note-hint {
+  animation: noteHintPulse 2.6s ease-in-out infinite;
+}
+
+/* 3D envelope perspective helpers */
+.envelope-stage {
+  perspective: 1200px;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.envelope-flap-open {
+  transform: rotateX(175deg);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #08120f;
+}
+::-webkit-scrollbar-thumb {
+  background: #244036;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #365c4f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-twinkle,
+  .animate-gentle-float,
+  .animate-soft-glow,
+  .animate-light-flicker,
+  .animate-ornament-pop,
+  .animate-ornament-swing,
+  .animate-star-burst,
+  .animate-heart-rise,
+  .animate-lid-pop,
+  .animate-lid-flip,
+  .animate-lid-spring,
+  .animate-lid-tilt,
+  .animate-globe-shake,
+  .animate-snowman-cheer,
+  .animate-wave-arm,
+  .animate-accessory-pop,
+  .animate-nose-boop,
+  .animate-smoke-rise,
+  .animate-golden-drift,
+  .animate-mini-heartbeat,
+  .animate-reveal-up,
+  .animate-seq-reveal,
+  .animate-note-hint {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

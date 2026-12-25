@@ -1,0 +1,6 @@
+{
+  "name": "A Little Gift for Arushi",
+  "description": "A cosy, interactive winter gift wonderland celebrating our memories and stepping into a new year together.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
