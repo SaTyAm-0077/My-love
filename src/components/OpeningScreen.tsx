@@ -4,9 +4,10 @@ import { SnowCanvas } from './SnowCanvas';
 
 interface OpeningScreenProps {
   onEnter: () => void;
+  onPlaySleigh: () => void;
 }
 
-export function OpeningScreen({ onEnter }: OpeningScreenProps) {
+export function OpeningScreen({ onEnter, onPlaySleigh }: OpeningScreenProps) {
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const [imageError, setImageError] = useState(false);
   const [leaving, setLeaving] = useState(false);
@@ -149,7 +150,7 @@ export function OpeningScreen({ onEnter }: OpeningScreenProps) {
         </div>
 
         <div
-          className="mt-11 animate-seq-reveal"
+          className="mt-11 flex flex-col sm:flex-row items-center justify-center gap-3.5 animate-seq-reveal"
           style={{ ['--delay' as string]: '1.68s' }}
         >
           <button
@@ -162,6 +163,20 @@ export function OpeningScreen({ onEnter }: OpeningScreenProps) {
               className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#FAF5EB]/20 to-transparent transition-transform duration-700 group-hover:translate-x-full"
             />
             <span className="relative">{OPENING_COPY.ctaLabel}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (leaving) return;
+              setLeaving(true);
+              window.setTimeout(() => {
+                onPlaySleigh();
+              }, 420);
+            }}
+            className="inline-flex items-center justify-center rounded-full border border-[#FAF5EB]/24 bg-[#0B1714]/45 px-7 py-4 text-sm font-medium tracking-wide text-[#F2E6CF] backdrop-blur-sm transition-all duration-300 hover:border-[#E6C98B]/60 hover:bg-[#0B1714]/70 hover:text-[#FAF5EB] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E6C98B] active:scale-[0.98] whitespace-nowrap cursor-pointer"
+          >
+            Play Sleigh Game ✦
           </button>
         </div>
       </div>

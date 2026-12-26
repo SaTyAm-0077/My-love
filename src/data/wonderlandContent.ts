@@ -501,3 +501,29 @@ export const FINAL_SURPRISE_COPY = {
   wish: 'Happy New Year, my love. ❤️',
   signoff: 'With all my love, always.',
 };
+
+export const SLEIGH_GAME_COPY = {
+  targetGifts: 12,
+  launchLabel: 'Play Sleigh Game',
+  heading: 'Catch the Falling Gifts',
+  subtitle: 'Guide the sleigh across the starry winter sky and gather all twelve wrapped presents.',
+  instructionsDesktop: 'Move with your mouse, arrow keys, or WASD.',
+  instructionsMobile: 'Drag your finger anywhere on the sky to glide the sleigh.',
+  catchNotes: [
+    'Got one! ♡',
+    'For you, Arushi',
+    'Warm & bright',
+    'One more hug!',
+    'Shiny catch ✦',
+    'Almost there!',
+    'So cosy ♡',
+    'Sweet surprise',
+  ],
+  victoryKicker: 'All 12 Gifts Collected',
+  victoryHeading: 'You caught every single one! ♡',
+  victoryMessage:
+    "Even with a whole sleigh overflowing with gifts, my favourite present will always be getting to share another year with you, Arushi. Wishing you a year filled with warmth, laughter, and magic.",
+  victorySignoff: 'Happy New Year, my love. ❤️',
+  enterButton: 'Come on in, love ♡',
+  replayButton: 'Fly Again',
+};

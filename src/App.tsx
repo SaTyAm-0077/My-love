@@ -22,9 +22,10 @@ import { HiddenStarsSection } from './components/HiddenStarsSection';
 import { ReflectionAndLetter } from './components/ReflectionAndLetter';
 import { NewYearCountdown } from './components/NewYearCountdown';
 import { FinalSurprise } from './components/FinalSurprise';
+import { SleighMinigame } from './components/SleighMinigame';
 
 export default function App() {
-  const [entered, setEntered] = useState(false);
+  const [view, setView] = useState<'opening' | 'sleigh' | 'wonderland'>('opening');
   const [musicOn, setMusicOn] = useState(false);
   const [progress, setProgress] = useState<WonderlandProgress>(() => loadProgress());
   const [activeNote, setActiveNote] = useState<HiddenNote | null>(null);
@@ -48,7 +49,7 @@ export default function App() {
   };
 
   const handleEnterWonderland = () => {
-    setEntered(true);
+    setView('wonderland');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -149,8 +150,24 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  if (!entered) {
-    return <OpeningScreen onEnter={handleEnterWonderland} />;
+  if (view === 'opening') {
+    return (
+      <OpeningScreen
+        onEnter={handleEnterWonderland}
+        onPlaySleigh={() => setView('sleigh')}
+      />
+    );
+  }
+
+  if (view === 'sleigh') {
+    return (
+      <SleighMinigame
+        musicOn={musicOn}
+        onToggleMusic={handleToggleMusic}
+        onBackToOpening={() => setView('opening')}
+        onEnterWonderland={handleEnterWonderland}
+      />
+    );
   }
 
   return (
@@ -158,7 +175,8 @@ export default function App() {
       <HeaderNav
         musicOn={musicOn}
         onToggleMusic={handleToggleMusic}
-        onReplayIntro={() => setEntered(false)}
+        onReplayIntro={() => setView('opening')}
+        onOpenSleigh={() => setView('sleigh')}
       />
 
       {/* Quiet unboxed progress ribbon */}

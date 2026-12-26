@@ -4,6 +4,7 @@ interface HeaderNavProps {
   musicOn: boolean;
   onToggleMusic: () => void;
   onReplayIntro: () => void;
+  onOpenSleigh: () => void;
 }
 
 const NAV_LINKS = [
@@ -14,7 +15,7 @@ const NAV_LINKS = [
   { href: '#new-year', label: 'New Year' },
 ];
 
-export function HeaderNav({ musicOn, onToggleMusic, onReplayIntro }: HeaderNavProps) {
+export function HeaderNav({ musicOn, onToggleMusic, onReplayIntro, onOpenSleigh }: HeaderNavProps) {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#D4AF6A]/15 bg-[#0B1714]/88 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-5 py-3.5 sm:px-8">
@@ -39,6 +40,13 @@ export function HeaderNav({ musicOn, onToggleMusic, onReplayIntro }: HeaderNavPr
               {item.label}
             </a>
           ))}
+          <button
+            type="button"
+            onClick={onOpenSleigh}
+            className="text-sm font-medium text-[#E6C98B] transition-colors hover:text-[#FAF5EB] underline-offset-4 hover:underline whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E6C98B]"
+          >
+            Sleigh Game
+          </button>
         </nav>
 
         {/* Zone 3: Single optional music control (never autoplays) */}
